@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinayak Kumar — Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: system-ui, sans-serif; }
+    .card { @apply rounded-2xl border bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm; }
+    .badge { @apply inline-flex items-center rounded-2xl border px-3 py-1 text-sm font-medium bg-white/60 dark:bg-white/5 backdrop-blur shadow-sm; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-black text-slate-900 dark:text-slate-100">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/60 dark:bg-black/40 border-b">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="font-bold tracking-tight text-lg">Vinayak Kumar</a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:underline">About</a>
+        <a href="#skills" class="hover:underline">Skills</a>
+        <a href="#projects" class="hover:underline">Projects</a>
+        <a href="#experience" class="hover:underline">Experience</a>
+        <a href="#education" class="hover:underline">Education</a>
+        <a href="#achievements" class="hover:underline">Achievements</a>
+        <a href="#contact" class="hover:underline">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/rahull123455" target="_blank" class="p-2 rounded-full border hover:shadow">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/vinayak-k-3840b4251/" target="_blank" class="p-2 rounded-full border hover:shadow">
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="uppercase tracking-wide text-sm text-muted-foreground">Hello, I’m</p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-extrabold">Vinayak Kumar</h1>
+      <p class="mt-3 text-lg md:text-xl text-muted-foreground">CSE Student · Android Developer · Full-Stack Developer</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="badge"><i data-lucide="map-pin" class="w-4 h-4 mr-1"></i> Greater Noida</span>
+        <span class="badge"><i data-lucide="mail" class="w-4 h-4 mr-1"></i> coding7860vk@gmail.com</span>
+        <span class="badge"><i data-lucide="phone" class="w-4 h-4 mr-1"></i> 9569368180</span>
+      </div>
+      <div class="mt-8 flex gap-3">
+        <a href="#projects" class="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-medium shadow hover:opacity-90">View Projects</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-2xl border font-medium hover:shadow">Contact Me</a>
+      </div>
+    </div>
+    <div class="card p-8 text-center">
+      <div class="text-6xl">👨‍💻</div>
+      <p class="mt-4 text-lg">Final-year B.Tech (CSE)</p>
+      <p class="text-muted-foreground">Focused on Android & Full-Stack</p>
+      <div class="mt-6 grid grid-cols-3 gap-3 text-sm">
+        <div class="rounded-xl border p-3">C++</div>
+        <div class="rounded-xl border p-3">Java</div>
+        <div class="rounded-xl border p-3">Kotlin</div>
+        <div class="rounded-xl border p-3">Python</div>
+        <div class="rounded-xl border p-3">Android</div>
+        <div class="rounded-xl border p-3">SQL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">About</h2>
+    <p class="mt-2 text-muted-foreground">A quick intro about my background and goals.</p>
+    <div class="mt-8 card p-6">
+      <p class="text-lg leading-relaxed">
+        I'm a final-year B.Tech (CSE) student aiming to become a professional Android and Full-Stack Developer. I love building real-world products with clean code, strong security, and great UX — and I’m actively preparing to join a top tech company.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Skills</h2>
+    <p class="mt-2 text-muted-foreground">Technologies and strengths I work with.</p>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="card p-6">
+        <div class="flex items-center gap-2 font-semibold"><i data-lucide="code" class="w-5 h-5"></i> Technical</div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="badge">C++</span><span class="badge">Java</span><span class="badge">Kotlin</span>
+          <span class="badge">Python</span><span class="badge">Android</span><span class="badge">SQL</span><span class="badge">Full-Stack</span>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex items-center gap-2 font-semibold"><i data-lucide="smartphone" class="w-5 h-5"></i> Tools</div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="badge">Git & GitHub</span><span class="badge">REST APIs</span>
+          <span class="badge">Firebase</span><span class="badge">CI/CD</span>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex items-center gap-2 font-semibold"><i data-lucide="briefcase" class="w-5 h-5"></i> Soft Skills</div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="badge">Teamwork</span><span class="badge">Problem-Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Projects</h2>
+    <p class="mt-2 text-muted-foreground">Selected work demonstrating impact and craft.</p>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="card p-6">
+        <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="shield-check"></i> DigitalTrustVote</h3>
+        <p class="mt-2 text-muted-foreground">End-to-end encrypted, blockchain-backed digital voting platform.</p>
+        <ul class="mt-4 list-disc list-inside space-y-1">
+          <li>Secure identity verification, encrypted ballots, auditable ledger</li>
+          <li>Tech: Kotlin/Android, Node.js, Firebase, Smart-contract ready</li>
+        </ul>
+        <a href="https://github.com/rahull123455" target="_blank" class="mt-4 inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-xl border hover:shadow">GitHub</a>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="music"></i> ZenBeats</h3>
+        <p class="mt-2 text-muted-foreground">Music streaming app with playlists, offline cache, and clean UI.</p>
+        <ul class="mt-4 list-disc list-inside space-y-1">
+          <li>Adaptive streaming, search, and user libraries</li>
+          <li>Tech: Java/Kotlin, ExoPlayer, Firebase, REST</li>
+        </ul>
+        <a href="https://github.com/rahull123455" target="_blank" class="mt-4 inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-xl border hover:shadow">GitHub</a>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="image"></i> My Online Photo Album</h3>
+        <p class="mt-2 text-muted-foreground">Responsive photo gallery with upload, tags, and sharing.</p>
+        <ul class="mt-4 list-disc list-inside space-y-1">
+          <li>Auth, image compression, and album permissions</li>
+          <li>Tech: HTML/CSS/JS, PHP, MySQL (or Firebase)</li>
+        </ul>
+        <a href="https://github.com/rahull123455" target="_blank" class="mt-4 inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-xl border hover:shadow">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Experience</h2>
+    <p class="mt-2 text-muted-foreground">Internships and relevant exposure.</p>
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+      <div class="card p-6">
+        <h3 class="flex items-center gap-2 font-semibold"><i data-lucide="briefcase"></i> AICTE</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Intern • —</p>
+        <ul class="mt-3 list-disc list-inside">
+          <li>Participated in national-level initiatives and hands-on learning.</li>
+        </ul>
+      </div>
+      <div class="card p-6">
+        <h3 class="flex items-center gap-2 font-semibold"><i data-lucide="briefcase"></i> Cisco</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Intern / Trainee • —</p>
+        <ul class="mt-3 list-disc list-inside">
+          <li>Completed industry-oriented modules and practical labs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Education</h2>
+    <p class="mt-2 text-muted-foreground">Academic background.</p>
+    <div class="mt-8 card p-6">
+      <h3 class="flex items-center gap-2 font-semibold"><i data-lucide="graduation-cap"></i> B.Tech in Computer Science & Engineering</h3>
+      <p class="mt-1 text-sm text-muted-foreground">— • Final Year</p>
+      <ul class="mt-3 list-disc list-inside">
+        <li>Core CS, Android, Full-Stack development focus.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Achievements</h2>
+    <p class="mt-2 text-muted-foreground">Recognition & certifications.</p>
+    <div class="mt-8 card p-6">
+      <ul class="list-disc list-inside space-y-2">
+        <li>Participation in hackathons and coding contests</li>
+        <li>Multiple online certifications across development and security</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold">Contact</h2>
+    <p class="mt-2 text-muted-foreground">I’m open to internships, SDE roles, and Android/Full-Stack opportunities.</p>
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+      <div class="card p-6 space-y-3">
+        <a href="mailto:coding7860vk@gmail.com" class="flex items-center gap-2"><i data-lucide="mail"></i> coding7860vk@gmail.com</a>
+        <a href="tel:9569368180" class="flex items-center gap-2"><i data-lucide="phone"></i> 9569368180</a>
+        <div class="flex items-center gap-2"><i data-lucide="map-pin"></i> Greater Noida</div>
+      </div>
+      <div class="card p-6">
+        <form class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <input class="border rounded-xl px-3 py-2 bg-transparent" placeholder="Your name" />
+            <input class="border rounded-xl px-3 py-2 bg-transparent" placeholder="Your email" />
+          </div>
+          <input class="border rounded-xl px-3 py-2 w-full bg-transparent" placeholder="Subject" />
+          <textarea class="border rounded-xl px-3 py-2 w-full bg-transparent min-h-[120px]" placeholder="Message"></textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-medium shadow hover:opacity-90">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-sm text-muted-foreground flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold">Vinayak Kumar</span>
+        <span>•</span>
+        <span>© <span id="year"></span> All rights reserved</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/rahull123455" target="_blank" class="inline-flex items-center gap-1 hover:underline"><i data-lucide="github" class="w-4 h-4"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/vinayak-k-3840b4251/" target="_blank" class="inline-flex items-center gap-1 hover:underline"><i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
