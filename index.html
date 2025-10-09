@@ -1,399 +1,441 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
-  ExternalLink,
-  GraduationCap,
-  Briefcase,
-  Trophy,
-  Code as CodeIcon,
-  Smartphone,
-  ShieldCheck,
-  Music,
-  Images,
-} from "lucide-react";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinayak Kumar — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ========== ANIMATED BACKGROUND ========== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(125deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      z-index: -2;
+    }
 
-// --- QUICK THEME + UTILS ---
-const Section = ({ id, title, subtitle, children }: any) => (
-  <section id={id} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <motion.h2
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="text-3xl md:text-4xl font-bold tracking-tight"
-    >
-      {title}
-    </motion.h2>
-    {subtitle && (
-      <p className="mt-2 text-muted-foreground max-w-3xl">{subtitle}</p>
-    )}
-    <div className="mt-8">{children}</div>
-  </section>
-);
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-const Badge = ({ children }: any) => (
-  <span className="inline-flex items-center rounded-2xl border px-3 py-1 text-sm font-medium bg-white/60 dark:bg-white/5 backdrop-blur shadow-sm">
-    {children}
-  </span>
-);
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.85) 100%);
+      z-index: -1;
+    }
 
-const Card = ({ children, className = "" }: any) => (
-  <div className={`rounded-2xl border bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm ${className}`}>{children}</div>
-);
+    /* ========== RESET & TYPOGRAPHY ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-const CardBody = ({ children, className = "p-6" }: any) => (
-  <div className={className}>{children}</div>
-);
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
 
-// --- MAIN COMPONENT ---
-export default function Portfolio() {
-  const name = "Vinayak Kumar";
-  const role = "CSE Student · Android Developer · Full-Stack Developer";
-  const location = "Greater Noida";
-  const email = "coding7860vk@gmail.com";
-  const phone = "9569368180";
-  const github = "https://github.com/rahull123455";
-  const linkedin = "https://www.linkedin.com/in/vinayak-k-3840b4251/";
+    /* ========== UTILITIES ========== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-  const about = `I'm a final-year B.Tech (CSE) student aiming to become a professional Android and Full‑Stack Developer. I love building real-world products with clean code, strong security, and great UX — and I’m actively preparing to join a top tech company.`;
+    .section {
+      padding: 6rem 0;
+    }
 
-  const skills = {
-    tech: ["C++", "Java", "Kotlin", "Python", "Android", "SQL", "Full‑Stack"],
-    soft: ["Teamwork", "Problem‑Solving"],
-    tools: ["Git & GitHub", "REST APIs", "Firebase", "CI/CD"],
-  };
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #667eea, #764ba2, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
 
-  const projects = [
-    {
-      title: "DigitalTrustVote",
-      icon: <ShieldCheck className="w-5 h-5" />,
-      tagline: "End‑to‑end encrypted, blockchain‑backed digital voting platform.",
-      bullets: [
-        "Secure identity verification, encrypted ballots, auditable ledger",
-        "Tech: Kotlin/Android, Node.js, Firebase, Smart‑contract ready",
-      ],
-      links: [
-        { label: "GitHub", href: github, icon: <Github className="w-4 h-4" /> },
-      ],
-    },
-    {
-      title: "ZenBeats",
-      icon: <Music className="w-5 h-5" />,
-      tagline: "Music streaming app with playlists, offline cache, and clean UI.",
-      bullets: [
-        "Adaptive streaming, search, and user libraries",
-        "Tech: Java/Kotlin, ExoPlayer, Firebase, REST",
-      ],
-      links: [
-        { label: "GitHub", href: github, icon: <Github className="w-4 h-4" /> },
-      ],
-    },
-    {
-      title: "My Online Photo Album",
-      icon: <Images className="w-5 h-5" />,
-      tagline: "Responsive photo gallery with upload, tags, and sharing.",
-      bullets: [
-        "Auth, image compression, and album permissions",
-        "Tech: HTML/CSS/JS, PHP, MySQL (or Firebase)",
-      ],
-      links: [
-        { label: "GitHub", href: github, icon: <Github className="w-4 h-4" /> },
-      ],
-    },
-  ];
+    .section-subtitle {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      opacity: 0.9;
+    }
 
-  const internships = [
-    {
-      org: "AICTE",
-      role: "Intern",
-      period: "—",
-      details: ["Participated in national‑level initiatives and hands‑on learning."],
-    },
-    {
-      org: "Cisco",
-      role: "Intern / Trainee",
-      period: "—",
-      details: ["Completed industry‑oriented modules and practical labs."],
-    },
-  ];
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
 
-  const education = [
-    {
-      school: "B.Tech in Computer Science & Engineering",
-      org: "—",
-      period: "Final Year",
-      details: ["Core CS, Android, Full‑Stack development focus."],
-    },
-  ];
+    .btn-primary {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
 
-  const achievements = [
-    "Participation in hackathons and coding contests",
-    "Multiple online certifications across development and security",
-  ];
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-black text-slate-900 dark:text-slate-100">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-40 backdrop-blur bg-white/60 dark:bg-black/40 border-b">
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#home" className="font-bold tracking-tight text-lg">{name}</a>
-          <div className="hidden md:flex items-center gap-6 text-sm">
-            <a href="#about" className="hover:underline">About</a>
-            <a href="#skills" className="hover:underline">Skills</a>
-            <a href="#projects" className="hover:underline">Projects</a>
-            <a href="#experience" className="hover:underline">Experience</a>
-            <a href="#education" className="hover:underline">Education</a>
-            <a href="#achievements" className="hover:underline">Achievements</a>
-            <a href="#contact" className="hover:underline">Contact</a>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-full border hover:shadow"
-              aria-label="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-full border hover:shadow"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-          </div>
-        </nav>
-      </header>
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
 
-      {/* HERO */}
-      <section id="home" className="relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-10 items-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="uppercase tracking-wide text-sm text-muted-foreground">Hello, I’m</p>
-            <h1 className="mt-2 text-4xl md:text-5xl font-extrabold tracking-tight">{name}</h1>
-            <p className="mt-3 text-lg md:text-xl text-muted-foreground">{role}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Badge><MapPin className="w-4 h-4 mr-1" /> {location}</Badge>
-              <Badge><Mail className="w-4 h-4 mr-1" /> {email}</Badge>
-              <Badge><Phone className="w-4 h-4 mr-1" /> {phone}</Badge>
-            </div>
-            <div className="mt-8 flex gap-3">
-              <a href="#projects" className="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-medium shadow hover:opacity-90">View Projects</a>
-              <a href="#contact" className="px-5 py-2.5 rounded-2xl border font-medium hover:shadow">Contact Me</a>
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            <Card className="p-8 text-center">
-              <div className="text-6xl">👨‍💻</div>
-              <p className="mt-4 text-lg">Final‑year B.Tech (CSE)</p>
-              <p className="text-muted-foreground">Focused on Android & Full‑Stack</p>
-              <div className="mt-6 grid grid-cols-3 gap-3 text-sm">
-                <div className="rounded-xl border p-3">C++</div>
-                <div className="rounded-xl border p-3">Java</div>
-                <div className="rounded-xl border p-3">Kotlin</div>
-                <div className="rounded-xl border p-3">Python</div>
-                <div className="rounded-xl border p-3">Android</div>
-                <div className="rounded-xl border p-3">SQL</div>
-              </div>
-            </Card>
-          </motion.div>
+    /* ========== NAVBAR ========== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #667eea, #f093fb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #667eea, #f093fb);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+      }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 1rem 0;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .badges {
+        justify-content: flex-start;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero-buttons {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ========== PROJECTS ========== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Scroll margin to prevent navbar overlap */
+    section {
+      scroll-margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Vinayak Kumar</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
         </div>
-      </section>
-
-      {/* ABOUT */}
-      <Section id="about" title="About" subtitle="A quick intro about my background and goals.">
-        <Card>
-          <CardBody>
-            <p className="text-lg leading-relaxed">{about}</p>
-          </CardBody>
-        </Card>
-      </Section>
-
-      {/* SKILLS */}
-      <Section id="skills" title="Skills" subtitle="Technologies and strengths I work with.">
-        <div className="grid md:grid-cols-3 gap-6">
-          <Card>
-            <CardBody>
-              <div className="flex items-center gap-2 font-semibold"><CodeIcon className="w-5 h-5" /> Technical</div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {skills.tech.map((s) => (
-                  <Badge key={s}>{s}</Badge>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody>
-              <div className="flex items-center gap-2 font-semibold"><Smartphone className="w-5 h-5" /> Tools</div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {skills.tools.map((s) => (
-                  <Badge key={s}>{s}</Badge>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody>
-              <div className="flex items-center gap-2 font-semibold"><Briefcase className="w-5 h-5" /> Soft Skills</div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {skills.soft.map((s) => (
-                  <Badge key={s}>{s}</Badge>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
+        <div class="social-icons">
+          <!-- FIXED: Added target="_blank" and proper URLs -->
+          <a href="https://github.com/rahull123455" target="_blank" rel="noopener noreferrer" class="social-icon">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/vinayak-k-3840b4251/" target="_blank" rel="noopener noreferrer" class="social-icon">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
         </div>
-      </Section>
-
-      {/* PROJECTS */}
-      <Section id="projects" title="Projects" subtitle="Selected work demonstrating impact and craft.">
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects.map((p) => (
-            <Card key={p.title}>
-              <CardBody>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    {p.icon}
-                    <h3 className="font-semibold text-lg">{p.title}</h3>
-                  </div>
-                </div>
-                <p className="mt-2 text-muted-foreground">{p.tagline}</p>
-                <ul className="mt-4 space-y-2 list-disc list-inside">
-                  {p.bullets.map((b: string) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex gap-2">
-                  {p.links.map((l: any) => (
-                    <a
-                      key={l.label}
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-xl border hover:shadow"
-                    >
-                      {l.icon}
-                      {l.label}
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ))}
-                </div>
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* EXPERIENCE */}
-      <Section id="experience" title="Experience" subtitle="Internships and relevant exposure.">
-        <div className="grid md:grid-cols-2 gap-6">
-          {internships.map((i) => (
-            <Card key={i.org}>
-              <CardBody>
-                <div className="flex items-center gap-2 font-semibold"><Briefcase className="w-5 h-5" /> {i.org}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{i.role} <span className="mx-1">•</span> {i.period}</p>
-                <ul className="mt-3 space-y-2 list-disc list-inside">
-                  {i.details.map((d: string) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* EDUCATION */}
-      <Section id="education" title="Education" subtitle="Academic background.">
-        <div className="grid md:grid-cols-2 gap-6">
-          {education.map((e) => (
-            <Card key={e.school}>
-              <CardBody>
-                <div className="flex items-center gap-2 font-semibold"><GraduationCap className="w-5 h-5" /> {e.school}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{e.org} <span className="mx-1">•</span> {e.period}</p>
-                <ul className="mt-3 space-y-2 list-disc list-inside">
-                  {e.details.map((d: string) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* ACHIEVEMENTS */}
-      <Section id="achievements" title="Achievements" subtitle="Recognition & certifications.">
-        <Card>
-          <CardBody>
-            <ul className="space-y-2 list-disc list-inside">
-              {achievements.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </CardBody>
-        </Card>
-      </Section>
-
-      {/* CONTACT */}
-      <Section id="contact" title="Contact" subtitle="I’m open to internships, SDE roles, and Android/Full‑Stack opportunities.">
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card>
-            <CardBody>
-              <div className="space-y-3">
-                <a href={`mailto:${email}`} className="flex items-center gap-2"><Mail className="w-5 h-5" /> {email}</a>
-                <a href={`tel:${phone}`} className="flex items-center gap-2"><Phone className="w-5 h-5" /> {phone}</a>
-                <div className="flex items-center gap-2"><MapPin className="w-5 h-5" /> {location}</div>
-              </div>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody>
-              <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
-                <div className="grid grid-cols-2 gap-3">
-                  <input className="border rounded-xl px-3 py-2 bg-transparent" placeholder="Your name" />
-                  <input className="border rounded-xl px-3 py-2 bg-transparent" placeholder="Your email" />
-                </div>
-                <input className="border rounded-xl px-3 py-2 w-full bg-transparent" placeholder="Subject" />
-                <textarea className="border rounded-xl px-3 py-2 w-full bg-transparent min-h-[120px]" placeholder="Message" />
-                <button className="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-medium shadow hover:opacity-90">Send</button>
-              </form>
-            </CardBody>
-          </Card>
-        </div>
-      </Section>
-
-      {/* FOOTER */}
-      <footer className="border-t">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-sm text-muted-foreground flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold">{name}</span>
-            <span>•</span>
-            <span>© {new Date().getFullYear()} All rights reserved</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              <Github className="w-4 h-4" /> GitHub
-            </a>
-            <a href={linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              <Linkedin className="w-4 h-4" /> LinkedIn
-            </a>
-          </div>
-        </div>
-      </footer>
+      </nav>
     </div>
-  );
-}
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div>
+      <p class="badge"><i class="fas fa-star"></i> Hello, I'm</p>
+      <h1>Vinayak Kumar</h1>
+      <p class="subtitle">CSE Student · Android Developer · Full-Stack Developer</p>
+      <div class="badges">
+        <span class="badge"><i class="fas fa-map-marker-alt"></i> Greater Noida, India</span>
+        <span class="badge"><i class="fas fa-envelope"></i> coding7860vk@gmail.com</span>
+        <span class="badge"><i class="fas fa-phone"></i> +91 9569368180</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn" style="background: rgba(255,255,255,0.2); color: white;">Contact Me</a>
+      </div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍💻</div>
+      <h3>Final-year B.Tech (CSE)</h3>
+      <p>Focused on Android & Full-Stack Development</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">A passionate developer focused on creating meaningful digital experiences.</p>
+      <div class="card">
+        <p>I'm a final-year B.Tech (CSE) student passionate about building innovative, secure, and user-friendly applications. With expertise in Android and Full-Stack development, I aim to join a top tech company where I can contribute to meaningful projects that impact millions of users.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Technologies and strengths I work with.</p>
+      <div class="card">
+        <p><strong>Technical:</strong> C++, Java, Kotlin, Python, Android, SQL, Full-Stack</p>
+        <p><strong>Tools:</strong> Git & GitHub, REST APIs, Firebase, CI/CD</p>
+        <p><strong>Soft Skills:</strong> Teamwork, Problem-Solving</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">Selected work demonstrating impact and craft.</p>
+      <div class="projects-grid">
+        <div class="card">
+          <h3>DigitalTrustVote</h3>
+          <p>End-to-end encrypted, blockchain-backed digital voting platform.</p>
+          <a href="https://github.com/rahull123455" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #667eea;">GitHub →</a>
+        </div>
+        <div class="card">
+          <h3>ZenBeats</h3>
+          <p>Music streaming app with playlists, offline cache, and clean UI.</p>
+          <a href="https://github.com/rahull123455" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #667eea;">GitHub →</a>
+        </div>
+        <div class="card">
+          <h3>My Online Photo Album</h3>
+          <p>Responsive photo gallery with upload, tags, and sharing.</p>
+          <a href="https://github.com/rahull123455" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #667eea;">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-subtitle">Internships and relevant exposure.</p>
+      <div class="card">
+        <h3>AICTE — Intern</h3>
+        <p>Participated in national-level initiatives and hands-on learning.</p>
+      </div>
+      <div class="card">
+        <h3>Cisco — Intern / Trainee</h3>
+        <p>Completed industry-oriented modules and practical labs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">I’m open to internships, SDE roles, and Android/Full-Stack opportunities.</p>
+      <div class="card" style="text-align: center;">
+        <p><i class="fas fa-envelope"></i> coding7860vk@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +91 9569368180</p>
+        <p><i class="fas fa-map-marker-alt"></i> Greater Noida, India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Vinayak Kumar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scrolling with offset to avoid navbar overlap
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const navbarHeight = 80; // Match scroll-margin-top
+          const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navbarHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
